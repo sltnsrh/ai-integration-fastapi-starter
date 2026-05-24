@@ -18,7 +18,7 @@ def mock_generate(mocker):
 async def test_summary_returns_mocked_summary(mock_generate):
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post(
-            "/summary",
+            "/summarize",
             json={"text": "FastAPI is a great web framework for building APIs quickly."},
         )
     assert response.status_code == 200
@@ -27,5 +27,5 @@ async def test_summary_returns_mocked_summary(mock_generate):
 
 async def test_summary_short_text_returns_422():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-        response = await client.post("/summary", json={"text": "Too short"})
+        response = await client.post("/summarize", json={"text": "Too short"})
     assert response.status_code == 422

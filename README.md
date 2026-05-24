@@ -4,8 +4,16 @@ A small, cleanly structured FastAPI service demonstrating AI API integration wit
 
 ## Features
 
-- `POST /summary` — accepts text, returns an AI-generated summary
+- `POST /summarize` — accepts text, returns an AI-generated summary
 - `POST /chat` — stateful conversation with per-session in-memory history
+
+## Tech Stack
+
+- [FastAPI](https://fastapi.tiangolo.com/) — web framework
+- [OpenAI Python SDK](https://github.com/openai/openai-python) — AI API client
+- [Pydantic v2](https://docs.pydantic.dev/) — data validation and settings
+- [uv](https://docs.astral.sh/uv/) — dependency management
+- [pytest](https://pytest.org/) + [httpx](https://www.python-httpx.org/) — testing
 
 ## Architecture
 
@@ -68,7 +76,7 @@ Swagger UI: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 **Summary:**
 ```bash
-curl -X POST http://127.0.0.1:8000/summary \
+curl -X POST http://127.0.0.1:8000/summarize \
   -H "Content-Type: application/json" \
   -d '{"text": "FastAPI is a modern Python web framework for building APIs with automatic validation and interactive documentation."}'
 ```
